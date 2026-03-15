@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pranay ♡</title>
+    <style>
+        :root {
+            /* Background: Soft Pink | Envelope: Skin/Nude | Paper: Light Yellow */
+            --bg-color: #fce4ec; 
+            --skin-color: #e9c46a; 
+            --paper-color: #fffde7; 
+            --white-border: #ffffff;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* FIXED BACKGROUND: Tiny red hearts, no movement */
+        .static-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 10px; /* Tiny hearts */
+            opacity: 0.6;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 300px;
+            height: 200px;
+        }
+
+        /* Skin color envelope with white boundary lines */
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f4d35e; 
+            border: 1.5px solid var(--white-border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ee964b; 
+            transform-origin: top;
+            transition: 0.6s ease-in-out;
+            z-index: 4;
+        }
+
+        .by-charu {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 8px; /* Very small font */
+            color: rgba(255,255,255,0.9);
+            z-index: 5;
+            letter-spacing: 0.5px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 280px;
+            height: 190px; 
+            background-color: var(--paper-color);
+            padding: 20px;
+            text-align: center;
+            transition: 0.8s ease-in-out;
+            z-index: 1;
+            border-radius: 5px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+        }
+
+        .bouquet { font-size: 28px; margin-bottom: 5px; }
+
+        .letter h2 { font-size: 15px; color: #d63384; margin: 0; }
+        .letter p { font-size: 12px; color: #333; line-height: 1.5; margin-top: 8px; }
+
+        .envelope-wrapper.open .flap { 
+            transform: rotateX(180deg); 
+            z-index: 1; 
+        }
+        
+        .envelope-wrapper.open .letter { 
+            transform: translateY(-160px); 
+            z-index: 5; 
+            opacity: 1; 
+            height: 260px;
+        }
+
+        .love-text {
+            margin-top: 25px;
+            font-size: 18px;
+            color: #ff4d6d;
+            font-weight: bold;
+            opacity: 0;
+            transition: 0.8s;
+        }
+        .show-love { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="static-hearts" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="envelope-wrapper" id="wrapper">
+            <div class="flap"></div>
+            <div class="letter">
+                <div class="bouquet">💐</div>
+                <h2>For Pranay ❤️</h2>
+                <p>
+                    I know I don’t say it often, but you really mean the world to me. Having you in my life makes everything better. You are my best friend, my favorite person, and my biggest support system. I promise to always be by your side, through all the laughs and even the silly fights. Thank you for being exactly who you are. You’re one in a million, and I’m so lucky to have you. I love you more than words can ever say!
+                </p>
+            </div>
+            <div class="envelope">
+                <div class="by-charu">By charu</div>
+            </div>
+        </div>
+        <div class="love-text" id="loveMessage">love you</div>
+    </div>
+
+    <script>
+        // This script places tiny hearts in fixed spots
+        const container = document.getElementById('heartContainer');
+        for (let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            // Randomly scatter them across the screen
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            container.appendChild(heart);
+        }
+
+        const wrapper = document.getElementById('wrapper');
+        const loveMessage = document.getElementById('loveMessage');
+        let openCount = 0;
+
+        wrapper.addEventListener('click', () => {
+            wrapper.classList.toggle('open');
+            if(wrapper.classList.contains('open')) {
+                openCount++;
+                loveMessage.classList.remove('show-love');
+            } else if (openCount > 0) {
+                setTimeout(() => {
+                    loveMessage.classList.add('show-love');
+                }, 400);
+            }
+        });
+    </script>
+</body>
+</html>
